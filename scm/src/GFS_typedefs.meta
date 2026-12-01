@@ -4071,7 +4071,7 @@
   type = integer
 [nrcm]
   standard_name = number_of_random_numbers
-  long_name = second dimension of random number stream for RAS
+  long_name = second dimension of random number stream
   units = count
   dimensions = ()
   type = integer
@@ -4737,8 +4737,8 @@
   type = real
   kind = kind_phys
 [seed0]
-  standard_name = seed_random_numbers_RAS
-  long_name = random number seed for the RAS scheme
+  standard_name = seed_random_numbers
+  long_name = random number seed
   units = none
   dimensions = ()
   type = integer
@@ -5893,8 +5893,8 @@
   dimensions = ()
   type = logical
 [random_clds]
-  standard_name = flag_for_random_clouds_for_RAS
-  long_name = flag for using random clouds with the RAS scheme
+  standard_name = flag_for_random_clouds
+  long_name = flag for using random clouds
   units = flag
   dimensions = ()
   type = logical
@@ -5959,7 +5959,7 @@
   dimensions = ()
   type = integer
 [imfdeepcnv_samf]
-  standard_name = identifer_for_scale_aware_mass_flux_deep_convection
+  standard_name = identifier_for_scale_aware_mass_flux_deep_convection
   long_name = flag for SAMF deep convection scheme
   units = flag
   dimensions = ()
@@ -8841,7 +8841,7 @@
   dimensions = (horizontal_dimension,vertical_layer_dimension)
   type = real
   kind = kind_phys
-  active = (control_for_deep_convection_scheme == identifier_for_grell_freitas_deep_convection .or. control_for_deep_convection_scheme == identifier_for_c3_deep_convection .or. control_for_deep_convection_scheme == identifier_for_new_tiedtke_deep_convection .or. control_for_deep_convection_scheme == identifer_for_scale_aware_mass_flux_deep_convection .or. control_for_shallow_convection_scheme == identifier_for_scale_aware_mass_flux_shallow_convection .or. control_for_shallow_convection_scheme == identifier_for_c3_shallow_convection)
+  active = (control_for_deep_convection_scheme == identifier_for_grell_freitas_deep_convection .or. control_for_deep_convection_scheme == identifier_for_c3_deep_convection .or. control_for_deep_convection_scheme == identifier_for_new_tiedtke_deep_convection .or. control_for_deep_convection_scheme == identifier_for_scale_aware_mass_flux_deep_convection .or. control_for_shallow_convection_scheme == identifier_for_scale_aware_mass_flux_shallow_convection .or. control_for_shallow_convection_scheme == identifier_for_c3_shallow_convection)
 [cactiv]
   standard_name = counter_for_grell_freitas_convection
   long_name = convective activity memory
