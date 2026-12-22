@@ -6,10 +6,15 @@ on:
     branches:
       # Only build containers when pushing to main
       - main
+    # and only when something that goes into the images changed
+    paths:
+      - 'docker/**'
+      - '.github/workflows/bld_scm_images.yaml'
+  workflow_dispatch:
 
 jobs:
   docker:
-    if: github.repository == 'NCAR/ccpp-scm'
+    if: github.repository == 'NCAR/ccpp-scm' && github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false  # Disable fail-fast
       matrix:
