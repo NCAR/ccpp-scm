@@ -1,7 +1,7 @@
 module GFS_typedefs
 
    use mpi_f08
-   use machine,                  only: kind_phys, kind_dbl_prec, kind_sngl_prec
+   use ccpp_kinds,               only: kind_phys, kind_dbl_prec, kind_sngl_prec
 
    use module_radsw_parameters,  only: topfsw_type, sfcfsw_type, NBDSW
    use module_radlw_parameters,  only: topflw_type, sfcflw_type, NBDLW
@@ -3335,7 +3335,7 @@ module GFS_typedefs
       Coupling%pfl_lsan  = clear_val
     endif
     !-mlm
-    
+
     ! -- Aerosols coupling options
     if (Model%cplchm) then
       !--- outgoing instantaneous quantities
@@ -4111,7 +4111,7 @@ module GFS_typedefs
                                                              !<.false. means use reference pressure of 1000 hPa to define potential temperature
                                                              !<       this is the alternative method proposed by GSL
 
-!--- vertical diffusion    
+!--- vertical diffusion
     real(kind=kind_phys) :: xkzm_m         = 1.0d0           !< [in] bkgd_vdif_m  background vertical diffusion for momentum
     real(kind=kind_phys) :: xkzm_h         = 1.0d0           !< [in] bkgd_vdif_h  background vertical diffusion for heat q
     real(kind=kind_phys) :: xkzm_s         = 1.0d0           !< [in] bkgd_vdif_s  sigma threshold for background mom. diffusion
@@ -5386,7 +5386,7 @@ module GFS_typedefs
     Model%lbb2 = lbb2
     Model%lbb3 = lbb3
     Model%dt_decay = dt_decay
-    
+
     !--MLM closure check in PBL
     if(mlm .and. imp_physics/=8) then
        write(*,*) 'Logical error: Flag mlm in PBL scheme requires Thompson MP'
@@ -5395,7 +5395,7 @@ module GFS_typedefs
     !+mlm
     Model%mlm = mlm
     !-mlm
-    
+
     if (oz_phys .and. oz_phys_2015) then
        write(*,*) 'Logic error: can only use one ozone physics option (oz_phys or oz_phys_2015), not both. Exiting.'
        error stop
@@ -8401,7 +8401,7 @@ module GFS_typedefs
       allocate (Diag%pflux   (IM,Model%levs))
     endif
 !-mlm
-    
+
     ! F-A MP scheme
     if (Model%imp_physics == Model%imp_physics_fer_hires) then
      allocate (Diag%train     (IM,Model%levs))
