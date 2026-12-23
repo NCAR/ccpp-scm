@@ -2,7 +2,7 @@
   name = GFS_interstitial_type
   type = ddt
   dependencies_path = ../../ccpp/physics/physics
-  dependencies = hooks/machine.F,photochem/module_ozphys.F90
+  dependencies = photochem/module_ozphys.F90
   dependencies = Radiation/RRTMG/radlw_param.F90,Radiation/RRTMG/radsw_param.F90
 
 [ccpp-arg-table]
