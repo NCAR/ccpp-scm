@@ -158,10 +158,14 @@ jobs:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         run-id: ${{ env.artifact_id }}
 
+    # The exit status is checked in the last step, after the artifacts are uploaded.
     - name: Compare SCM RT output to baselines
+      id: cmp_bl
       run: |
         cd ${SCM_ROOT}/test
-        ./cmp_rt2bl.py --dir_rt ${dir_rt} --dir_bl ${dir_bl} --run_list run_list_${{matrix.run_lists}}_${{matrix.fortran-compiler}}
+        rc=0
+        ./cmp_rt2bl.py --dir_rt ${dir_rt} --dir_bl ${dir_bl} --run_list run_list_${{matrix.run_lists}}_${{matrix.fortran-compiler}} || rc=$?
+        echo "rc=${rc}" >> "$GITHUB_OUTPUT"
 
     - name: Check if SCM RT plots exist
       id: check_files
@@ -173,6 +177,7 @@ jobs:
         fi
 
     - name: Upload plots of SCM Baselines/RTs as GitHub Artifact
+      if: env.files_exist == 'true'
       uses: actions/upload-artifact@v7
       with:
         name: rt-plots-${{matrix.build-type}}-${{matrix.fortran-compiler}}-${{matrix.run_lists}}-${{ env.artifact_origin }}
@@ -183,3 +188,22 @@ jobs:
       with:
         name: rt-baselines-${{matrix.build-type}}-${{matrix.fortran-compiler}}-${{matrix.run_lists}}-${{ env.artifact_origin }}
         path: /__w/ccpp-scm/ccpp-scm/test/artifact-${{matrix.build-type}}-${{matrix.fortran-compiler}}-${{matrix.run_lists}}
+
+    #######################################################################################
+    # Set the job result from the comparison. This comes after the uploads so that on main
+    # the RT output still becomes the new baselines when it differs from the old ones.
+    # GitHub has no yellow state for a job, so:
+    #   green                    : RT output is identical to the baselines
+    #   green + warning (yellow) : RT output differs from the baselines
+    #   red                      : a failure (build, run, missing RT output, or the compare)
+    #######################################################################################
+    - name: Check comparison to baselines
+      env:
+        cmp_rc: ${{ steps.cmp_bl.outputs.rc }}
+      run: |
+        case "${cmp_rc}" in
+          0) echo "RT output is identical to the baselines." ;;
+          3) echo "RT output differs from the baselines; see the warning annotation." ;;
+          *) echo "Comparing RT output to the baselines failed (cmp_rt2bl.py exit status ${cmp_rc})."
+             exit 1 ;;
+        esac

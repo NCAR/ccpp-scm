@@ -59,7 +59,7 @@ subroutine set_state(scm_input, scm_reference, scm_state)
   if (.NOT. scm_state%model_ics) then ! not a model
 
      input_qv = scm_input%input_qv
-     
+
      !> - For each column, interpolate the water vapor to the model grid.
      do i=1, scm_state%n_cols
        call interpolate_to_grid_centers(scm_input%input_nlev, scm_input%input_pres, input_qv, scm_state%pres_l(i,:), &
@@ -276,7 +276,7 @@ subroutine GFS_suite_setup (Model, Statein, Stateout, Sfcprop,                  
                             ntasks, nthreads,                                    &
                             Init_parm, n_cols, lon, lat, area)
 
-  use machine,             only: kind_phys
+  use ccpp_kinds,          only: kind_phys
   use GFS_typedefs,        only: GFS_init_type,                          &
                                  GFS_statein_type,  GFS_stateout_type,   &
                                  GFS_sfcprop_type,  GFS_coupling_type,   &
@@ -330,7 +330,7 @@ subroutine GFS_suite_setup (Model, Statein, Stateout, Sfcprop,                  
                    Init_parm%cnx, Init_parm%cny,                   &
                    Init_parm%gnx, Init_parm%gny,                   &
                    Init_parm%ak, Init_parm%bk,                     &
-                   Init_parm%hydrostatic)
+                   hydrostatic=Init_parm%hydrostatic)
 
   !--- initialize DDTs
 
@@ -394,7 +394,7 @@ end subroutine GFS_suite_setup
 ! GFS_grid_populate
 !------------------
 subroutine GFS_grid_populate (Grid, xlon, xlat, area)
-  use machine,             only: kind_phys
+  use ccpp_kinds,          only: kind_phys
   use physcons,            only: pi => con_pi
   use GFS_typedefs,        only: GFS_grid_type
 

@@ -4,6 +4,11 @@
 #
 # This script compares SCM RT output to baselines.
 #
+# Exit status: 0 if all RT output is identical to the baselines, 3 if some
+# differs from (or has no) baseline, and 1 if some RT output is missing.
+# Under GitHub Actions it also reports the cases that are not identical as
+# an annotation: a warning, or an error if RT output is missing.
+#
 ##############################################################################
 import os
 import sys
@@ -11,6 +16,12 @@ import rt_test_cases
 from os.path import exists
 import argparse
 from plot_scm_out import plot_results
+
+# Exit status. Differences use 3 because python itself exits with 1 on an
+# uncaught exception and argparse with 2 on bad arguments.
+EXIT_IDENTICAL = 0
+EXIT_MISSING   = 1
+EXIT_DIFFERS   = 3
 
 #
 parser = argparse.ArgumentParser()
@@ -35,7 +46,9 @@ def main():
     run_list = getattr(rt_test_cases, run_list_name)
 
     #
-    error_count = 0
+    differ      = []   # RT output differs from its baseline
+    no_baseline = []   # no baseline to compare with (e.g. a new test)
+    no_output   = []   # RT output is missing (the test failed)
     for run in run_list:
         file_rt = dir_rt + "/" + run["case"]+"_"+run["suite"]+"/output.nc"
         file_bl = dir_bl + "/" + run["case"]+"_"+run["suite"]+"/output.nc"
@@ -47,7 +60,7 @@ def main():
                 if (not no_plots):
                     message += " Difference plots will be created."
                 print(message)
-                error_count = error_count + 1
+                differ.append(run["case"]+"_"+run["suite"])
             else:
                 print("Output for "+run["case"]+"_"+run["suite"]+ " is IDENTICAL to baseline")
             # end if
@@ -70,11 +83,12 @@ def main():
         else:
             if not exists(file_rt):
                 print("Output for "+run["case"]+"_"+run["suite"]+ " is MISSING from output")
+                no_output.append(run["case"]+"_"+run["suite"])
             # end if
             if not exists(file_bl):
                 print("Output for "+run["case"]+"_"+run["suite"]+ " is MISSING from baseline")
+                no_baseline.append(run["case"]+"_"+run["suite"])
             # end if
-            error_count = error_count + 1
         # end if
     # end for
 
@@ -83,12 +97,30 @@ def main():
         result = os.system('tar -cvf scm_rt_out.tar scm_rt_out/*')
     
     #
-    if error_count == 0:
-        print("ALL TESTS PASSED, OUTPUT IS IDENTICAL.")
-    else:
+    if no_output:
+        print("SOME TESTS ARE MISSING OUTPUT.")
+        status = EXIT_MISSING
+    elif differ or no_baseline:
         print("ALL TESTS PASSED, BUT OUTPUT DIFFERS FROM BASELINE.")
-        #1/0
+        status = EXIT_DIFFERS
+    else:
+        print("ALL TESTS PASSED, OUTPUT IS IDENTICAL.")
+        status = EXIT_IDENTICAL
     # end if
+
+    # GitHub has no yellow state for a job, so under GitHub Actions report the
+    # cases that are not identical as an annotation on the job.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        if no_output:
+            print("::error title=RT output missing::" + ", ".join(no_output))
+        elif differ or no_baseline:
+            cases = differ + [case + " (no baseline)" for case in no_baseline]
+            print("::warning title=RT output differs from baselines::" + str(len(cases)) + " of " +
+                  str(len(run_list)) + " cases: " + ", ".join(cases))
+        # end if
+    # end if
+
+    sys.exit(status)
 
 #
 if __name__ == '__main__':
