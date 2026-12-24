@@ -241,9 +241,18 @@ ccpp_validator(VERBOSITY ${CCPP_VERBOSITY}
                TYPE "HOST")
 
 if (32BIT)
-  set(CCPP_KINDS "kind_phys=REAL32")
+  set(KIND_PHYS "REAL32")
   message(STATUS "Building physics with 32-bit")
+else()
+  set(KIND_PHYS "REAL64")
 endif()
+if(32BIT)
+  set(KIND_DYN "REAL32")
+else()
+  set(KIND_DYN "REAL64")
+endif()
+ccpp_kinds(CCPP_KINDS KIND_PHYS ${KIND_PHYS} KIND_DYN ${KIND_DYN})
+
 # Run ccpp_capgen_ng
 ccpp_capgen(VERBOSITY ${CCPP_VERBOSITY}
             HOSTFILES ${HOST_METADATA_FILES}
@@ -268,6 +277,11 @@ set(CAPGEN_FILES ${CCPP_FILES})
 message(STATUS "List of capgen dependencies: ${CAPGEN_DEPENDENCIES}")
 message(STATUS "List of filtered scheme files: ${SCHEME_FORTRAN_FILES}")
 message(STATUS "List of capgen-generated files: ${CAPGEN_FILES}")
+
+#------------------------------------------------------------------------------
+# TEMPO microphysics: take kinds from ccpp_kinds
+#------------------------------------------------------------------------------
+add_definitions(-Dtempo_ccpp)
 
 # Extra files that do not make it through the capgen scheme filter
 set(EXTRA_FILES

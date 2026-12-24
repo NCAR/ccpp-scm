@@ -22,7 +22,7 @@ module scm_type_defs
                             GFS_init_type,         &
                             get_tracer_index
   use CCPP_typedefs,  only: GFS_interstitial_type
-  use machine,        only: kind_phys
+  use ccpp_kinds,     only: kind_phys
 
   implicit none
 
@@ -131,7 +131,7 @@ module scm_type_defs
     integer, allocatable              :: force_nudging_qv_k(:) !< vertical index above which nudge qv
     integer                           :: surface_thermo_control !< 0=> prescribed kinematic surface fluxes, 1=> prescribed surface fluxes in W m-2 2=> prescribed SST (ocean only) with active ocean, 3=> LSM
     integer                           :: surface_momentum_control !< 0=> prescribed roughness length (constant), 1=> prescribed ustar (time-varying)
-    
+
     real(kind=dp)                           :: model_time !< elapsed model time (s)
     real(kind=dp)                           :: dt !< physics time step (s)
     real(kind=dp)                           :: dt_now !< time step currently being used (if it changes due to time-stepping scheme)
@@ -167,9 +167,9 @@ module scm_type_defs
     real(kind=dp), allocatable              :: T_surf(:), pres_surf(:) !< surface temperature and pressure interpolated to the model time
     real(kind=dp), allocatable              :: sh_flux(:), lh_flux(:) !< surface sensible and latent heat fluxes interpolated to the model time
     real(kind=dp), allocatable              :: sfc_roughness_length_cm(:) !< surface roughness length used for calculating surface layer parameters from specified fluxes
-    
+
     real(kind=dp), allocatable              :: sfc_type(:) !< 0: sea surface, 1: land surface, 2: sea-ice surface
-        
+
     contains
       procedure :: create  => scm_state_create
 
@@ -187,9 +187,9 @@ module scm_type_defs
     real(kind=dp)                     :: input_lat !< latitude of column center
     real(kind=dp)                     :: input_lon !< longitude of column center
     real(kind=dp)                     :: input_area    !< surface area [m^2]
-    
+
     integer                           :: input_vegsrc !< vegetation source
-    
+
     real(kind=dp)                     :: input_slmsk   !< sea land ice mask [0,1,2]
     real(kind=dp)                     :: input_tsfco !< input sea surface temperature OR surface skin temperature over land OR surface skin temperature over ice (depending on slmsk) (K)
     real(kind=dp)                     :: input_weasd     !< water equivalent accumulated snow depth (mm)
@@ -240,14 +240,14 @@ module scm_type_defs
     real(kind=dp)                     :: input_albdirnir_ice  !<
     real(kind=dp)                     :: input_albdifnir_ice  !<
     real(kind=dp)                     :: input_zorlwav !< surface roughness length from wave model (cm)
-    
+
     real(kind=dp), allocatable        :: input_stc(:) !< soil temperature (k) (initial)
     real(kind=dp), allocatable        :: input_smc(:) !< soil moisture content (g/g) (initial)
     real(kind=dp), allocatable        :: input_slc(:) !< soil liquid content (g/g) (initial)
     real(kind=dp), allocatable        :: input_tiice(:) !< sea ice internal temperature (K)
-    
+
     real(kind=dp)                     :: input_stddev !< standard deviation of subgrid orography (m)
-    real(kind=dp)                     :: input_convexity !< convexity of subgrid orography 
+    real(kind=dp)                     :: input_convexity !< convexity of subgrid orography
     real(kind=dp)                     :: input_ol1 !< fraction of grid box with subgrid orography higher than critical height 1
     real(kind=dp)                     :: input_ol2 !< fraction of grid box with subgrid orography higher than critical height 2
     real(kind=dp)                     :: input_ol3 !< fraction of grid box with subgrid orography higher than critical height 3
@@ -267,7 +267,7 @@ module scm_type_defs
     real(kind=dp)                     :: input_lakedepth !< lake depth (m)
     real(kind=dp), allocatable        :: input_vegtype_frac(:) !< fraction of horizontal grid area occupied by given vegetation category
     real(kind=dp), allocatable        :: input_soiltype_frac(:) !< fraction of horizontal grid area occupied by given soil category
-    
+
     real(kind=dp)                     :: input_tvxy !< vegetation temperature (K)
     real(kind=dp)                     :: input_tgxy !< ground temperature for Noahmp (K)
     real(kind=dp)                     :: input_tahxy !< canopy air temperature (K)
@@ -297,13 +297,13 @@ module scm_type_defs
     real(kind=dp)                     :: input_deeprechxy !< recharge to or from the water table when deep (m)
     real(kind=dp)                     :: input_rechxy !< recharge to or from the water table when shallow (m)
     real(kind=dp)                     :: input_snowxy !< number of snow layers
-    
+
     real(kind=dp), allocatable        :: input_snicexy(:) !< snow layer ice (mm)
     real(kind=dp), allocatable        :: input_snliqxy(:) !< snow layer liquid (mm)
     real(kind=dp), allocatable        :: input_tsnoxy(:) !< snow temperature (K)
     real(kind=dp), allocatable        :: input_smoiseq(:) !< equilibrium soil water content (m3 m-3)
     real(kind=dp), allocatable        :: input_zsnsoxy(:) !< layer bottom depth from snow surface (m)
-    
+
     real(kind=dp)                     :: input_tref !< sea surface reference temperature for NSST (K)
     real(kind=dp)                     :: input_z_c !< sub-layer cooling thickness for NSST (m)
     real(kind=dp)                     :: input_c_0 !< coefficient 1 to calculate d(Tz)/d(Ts) for NSST
@@ -322,7 +322,7 @@ module scm_type_defs
     real(kind=dp)                     :: input_ifd !< index to start DTM run for NSST
     real(kind=dp)                     :: input_dt_cool !< sub-layer cooling amount for NSST (K)
     real(kind=dp)                     :: input_qrain !< sensible heat due to rainfall for NSST (W)
-    
+
     real(kind=dp)                     :: input_wetness !< normalized soil wetness for RUC LSM
     real(kind=dp)                     :: input_clw_surf_land !< cloud condensed water mixing ratio at surface over land for RUC LSM (kg kg-1)
     real(kind=dp)                     :: input_clw_surf_ice !< cloud condensed water mixing ratio at surface over ice for RUC LSM (kg kg-1)
@@ -340,13 +340,13 @@ module scm_type_defs
     real(kind=dp)                     :: input_lai !< leaf area index for RUC LSM
     real(kind=dp)                     :: input_snodi
     real(kind=dp)                     :: input_weasdi
-    
-    real(kind=dp), allocatable        :: input_tslb(:) !< soil temperature for RUC LSM (K)    
+
+    real(kind=dp), allocatable        :: input_tslb(:) !< soil temperature for RUC LSM (K)
     real(kind=dp), allocatable        :: input_smois(:) !< volume fraction of soil moisture for RUC LSM (frac)
     real(kind=dp), allocatable        :: input_sh2o(:) !< volume fraction of unfrozen soil moisture for RUC LSM (frac)
     real(kind=dp), allocatable        :: input_smfr(:) !< volume fraction of frozen soil moisture for RUC LSM (frac)
     real(kind=dp), allocatable        :: input_flfr(:) !< flag for frozen soil physics
-    
+
     real(kind=dp), allocatable        :: input_pres_i(:) !< pressure (Pa) of input interface
     real(kind=dp), allocatable        :: input_pres_l(:) !< pressure (Pa) of input levels
     real(kind=dp), allocatable        :: input_pres(:) !< pressure (Pa) of input levels
@@ -389,13 +389,13 @@ module scm_type_defs
     real(kind=dp), allocatable        :: input_tot_advec_u(:,:) !< large-scale tendency of zonal wind due to combined horizontal and vertical advection (m/s/s) (time, levels)
     real(kind=dp), allocatable        :: input_tot_advec_v(:,:) !< large-scale tendency of meridional wind due to combined horizontal and vertical advection (m/s/s) (time, levels)
     real(kind=dp), allocatable        :: input_pres_forcing(:,:) !< pressure (Pa) of input forcing levels (time, levels)
-    
+
     integer, allocatable              :: input_k_T_nudge(:) !< k-index above which to apply nudging for temperature corresponding to input profiles
     integer, allocatable              :: input_k_thil_nudge(:) !< k-index above which to apply nudging for liquid potential temperature corresponding to input profiles
     integer, allocatable              :: input_k_qt_nudge(:) !< k-index above which to apply nudging for total specific humidity corresponding to input profiles
     integer, allocatable              :: input_k_u_nudge(:)!< k-index above which to apply nudging for zonal wind corresponding to input profiles
     integer, allocatable              :: input_k_v_nudge(:)!< k-index above which to apply nudging for meridional wind corresponding to input profiles
-    
+
     contains
       procedure :: create  => scm_input_create
 
@@ -447,7 +447,7 @@ module scm_type_defs
     integer, intent(in)               :: n_columns, n_levels, n_soil, n_snow, n_time_levels
     character(len=character_length), intent(in), dimension(:) :: tracers
     integer,                         intent(in), dimension(:) :: tracer_types
-    
+
     integer :: i
 
     scm_state%experiment_name = clear_char
@@ -470,7 +470,7 @@ module scm_type_defs
     scm_state%n_cols = n_columns
     scm_state%n_timesteps = int_zero
     scm_state%n_time_levels = n_time_levels
-    
+
     scm_state%n_tracers = size(tracers)
     allocate(scm_state%tracer_names(scm_state%n_tracers), scm_state%tracer_types(scm_state%n_tracers))
     scm_state%tracer_names = tracers
@@ -502,7 +502,7 @@ module scm_type_defs
     scm_state%smoke_index                     = get_tracer_index(scm_state%tracer_names,"smoke")
     scm_state%dust_index                      = get_tracer_index(scm_state%tracer_names,"dust")
     scm_state%coarsepm_index                  = get_tracer_index(scm_state%tracer_names,"coarsepm")
-    
+
     scm_state%nwat = 0
     if(scm_state%water_vapor_index /= -99) then
       scm_state%nwat = scm_state%nwat + 1
@@ -525,7 +525,7 @@ module scm_type_defs
     if(scm_state%hail_index /= -99) then
       scm_state%nwat = scm_state%nwat + 1
     endif
-    
+
     scm_state%n_itt_out = int_zero
     scm_state%n_itt_diag = int_zero
     scm_state%n_levels_smooth = 5
@@ -537,7 +537,7 @@ module scm_type_defs
     scm_state%mom_forcing_type = int_zero
     scm_state%thermo_forcing_type = int_zero
     scm_state%reference_profile_choice = int_zero
-    
+
     scm_state%force_adv_T = int_zero
     scm_state%force_adv_qv = .false.
     scm_state%force_adv_u = .false.
@@ -556,7 +556,7 @@ module scm_type_defs
     scm_state%force_nudging_qv = .false.
     scm_state%surface_thermo_control = int_zero
     scm_state%surface_momentum_control = int_zero
-    
+
     scm_state%model_time = real_zero
     scm_state%dt = real_zero
     scm_state%dt_now = real_zero
@@ -665,17 +665,17 @@ module scm_type_defs
     scm_state%force_nudging_v_k = int_one
     scm_state%force_nudging_T_k = int_one
     scm_state%force_nudging_qv_k = int_one
-    
+
     allocate(scm_state%sfc_type(n_columns))
-    
+
     scm_state%sfc_type = real_zero
-    
+
   end subroutine scm_state_create
 
   subroutine scm_input_create(scm_input, ntimes, nlev, nsoil, nsnow, nice, nvegcat, nsoilcat)
     class(scm_input_type)             :: scm_input
     integer, intent(in)               :: ntimes, nlev, nsoil, nsnow, nice, nvegcat, nsoilcat
-    
+
     scm_input%input_nlev   = nlev
     scm_input%input_nsoil  = nsoil
     scm_input%input_nsnow  = nsnow
@@ -683,13 +683,13 @@ module scm_type_defs
     scm_input%input_nvegcat = nvegcat
     scm_input%input_nsoilcat = nsoilcat
     scm_input%input_ntimes = ntimes
-    
+
     scm_input%input_lat    = real_zero
     scm_input%input_lon    = real_zero
     scm_input%input_area   = real_zero
-    
+
     scm_input%input_vegsrc = int_zero
-    
+
     scm_input%input_slmsk         = real_zero
     scm_input%input_tsfco         = real_zero
     scm_input%input_weasd         = real_zero
@@ -740,15 +740,15 @@ module scm_type_defs
     scm_input%input_albdirnir_ice = real_zero
     scm_input%input_albdifnir_ice = real_zero
     scm_input%input_zorlwav       = real_zero
-    
+
     allocate(scm_input%input_stc(nsoil), scm_input%input_smc(nsoil), scm_input%input_slc(nsoil))
     scm_input%input_stc = real_zero
     scm_input%input_smc = real_zero
     scm_input%input_slc = real_zero
-    
+
     allocate(scm_input%input_tiice(nice))
     scm_input%input_tiice = real_zero
-    
+
     scm_input%input_stddev       = real_zero
     scm_input%input_convexity    = real_zero
     scm_input%input_ol1          = real_zero
@@ -772,7 +772,7 @@ module scm_type_defs
     scm_input%input_vegtype_frac = real_zero
     allocate(scm_input%input_soiltype_frac(nsoilcat))
     scm_input%input_soiltype_frac = real_zero
-    
+
     scm_input%input_tvxy       = real_zero
     scm_input%input_tgxy       = real_zero
     scm_input%input_tahxy      = real_zero
@@ -802,7 +802,7 @@ module scm_type_defs
     scm_input%input_deeprechxy = real_zero
     scm_input%input_rechxy     = real_zero
     scm_input%input_snowxy     = real_zero
-    
+
     allocate(scm_input%input_snicexy(nsnow),scm_input%input_snliqxy(nsnow), scm_input%input_tsnoxy(nsnow), &
       scm_input%input_smoiseq(nsoil), scm_input%input_zsnsoxy(nsnow + nsoil))
     scm_input%input_snicexy = real_zero
@@ -810,7 +810,7 @@ module scm_type_defs
     scm_input%input_tsnoxy  = real_zero
     scm_input%input_smoiseq = real_zero
     scm_input%input_zsnsoxy = real_zero
-      
+
     scm_input%input_tref       = real_zero  !< sea surface reference temperature for NSST (K)
     scm_input%input_z_c        = real_zero  !< sub-layer cooling thickness for NSST (m)
     scm_input%input_c_0        = real_zero  !< coefficient 1 to calculate d(Tz)/d(Ts) for NSST
@@ -829,7 +829,7 @@ module scm_type_defs
     scm_input%input_ifd        = real_zero  !< index to start DTM run for NSST
     scm_input%input_dt_cool    = real_zero  !< sub-layer cooling amount for NSST (K)
     scm_input%input_qrain      = real_zero  !< sensible heat due to rainfall for NSST (W)
-    
+
     scm_input%input_wetness         = real_zero  !< normalized soil wetness for RUC LSM
     scm_input%input_clw_surf_land   = real_zero  !< cloud condensed water mixing ratio at surface over land for RUC LSM (kg kg-1)
     scm_input%input_clw_surf_ice    = real_zero  !< cloud condensed water mixing ratio at surface over ice for RUC LSM (kg kg-1)
@@ -839,14 +839,14 @@ module scm_type_defs
     scm_input%input_tsnow_ice       = real_zero  !< snow temperature at the bottom of the first snow layer over ice for RUC LSM (K)
     scm_input%input_snowfallac_land = real_zero  !< run-total snow accumulation on the ground over land for RUC LSM (kg m-2)
     scm_input%input_snowfallac_ice  = real_zero  !< run-total snow accumulation on the ground over ice for RUC LSM (kg m-2)
-    scm_input%input_sncovr_ice      = real_zero  !< 
+    scm_input%input_sncovr_ice      = real_zero  !<
     scm_input%input_sfalb_lnd       = real_zero
     scm_input%input_sfalb_lnd_bck   = real_zero
     scm_input%input_emis_ice        = real_zero
     scm_input%input_lai             = real_zero  !< leaf area index for RUC LSM
     scm_input%input_snodi           = real_zero
     scm_input%input_weasdi          = real_zero
-    
+
     allocate(scm_input%input_tslb(nsoil), scm_input%input_smois(nsoil), scm_input%input_sh2o(nsoil), &
         scm_input%input_smfr(nsoil), scm_input%input_flfr(nsoil))
     scm_input%input_tslb = real_zero
@@ -854,15 +854,15 @@ module scm_type_defs
     scm_input%input_sh2o = real_zero
     scm_input%input_smfr = real_zero
     scm_input%input_flfr = real_zero
-    
+
     allocate(scm_input%input_pres_i(nlev+1),scm_input%input_pres_l(nlev))
     scm_input%input_pres_i = real_zero
     scm_input%input_pres_l = real_zero
-    
+
     allocate(scm_input%input_pres(nlev),scm_input%input_time(ntimes))
     scm_input%input_pres = real_zero
     scm_input%input_time = real_zero
-    
+
     allocate(scm_input%input_height(nlev), scm_input%input_thetail(nlev), scm_input%input_temp(nlev), &
              scm_input%input_qt(nlev), scm_input%input_qv(nlev), scm_input%input_ql(nlev),            &
              scm_input%input_qi(nlev), scm_input%input_u(nlev), scm_input%input_v(nlev), scm_input%input_tke(nlev), &
@@ -878,11 +878,11 @@ module scm_type_defs
     scm_input%input_v       = real_zero
     scm_input%input_tke     = real_zero
     scm_input%input_ozone   = real_zero
-    
+
     allocate(scm_input%input_pres_surf(ntimes), scm_input%input_T_surf(ntimes))
     scm_input%input_pres_surf = real_zero
     scm_input%input_T_surf    = real_zero
-    
+
     allocate(scm_input%input_w_ls(ntimes, nlev), scm_input%input_omega(ntimes, nlev), scm_input%input_u_g(ntimes, nlev), &
       scm_input%input_v_g(ntimes, nlev), scm_input%input_u_nudge(ntimes, nlev), scm_input%input_v_nudge(ntimes, nlev),    &
       scm_input%input_T_nudge(ntimes, nlev), scm_input%input_thil_nudge(ntimes, nlev), scm_input%input_qt_nudge(ntimes, nlev), &
@@ -903,14 +903,14 @@ module scm_type_defs
     scm_input%input_h_advec_qt      = real_zero
     scm_input%input_v_advec_thetail = real_zero
     scm_input%input_v_advec_qt      = real_zero
-    
+
     allocate(scm_input%input_sh_flux_sfc_kin(ntimes), scm_input%input_lh_flux_sfc_kin(ntimes), &
       scm_input%input_sh_flux_sfc(ntimes), scm_input%input_lh_flux_sfc(ntimes))
     scm_input%input_sh_flux_sfc_kin = real_zero
     scm_input%input_lh_flux_sfc_kin = real_zero
     scm_input%input_sh_flux_sfc     = real_zero
     scm_input%input_lh_flux_sfc     = real_zero
-    
+
     allocate(scm_input%input_tot_advec_t(ntimes, nlev), scm_input%input_tot_advec_theta(ntimes, nlev), &
       scm_input%input_tot_advec_thetal(ntimes, nlev), scm_input%input_tot_advec_qv(ntimes, nlev), &
       scm_input%input_tot_advec_u(ntimes, nlev), scm_input%input_tot_advec_v(ntimes, nlev), &
@@ -922,7 +922,7 @@ module scm_type_defs
     scm_input%input_tot_advec_u      = real_zero
     scm_input%input_tot_advec_v      = real_zero
     scm_input%input_pres_forcing     = real_zero
-    
+
     allocate(scm_input%input_k_T_nudge(ntimes), scm_input%input_k_thil_nudge(ntimes), scm_input%input_k_qt_nudge(ntimes), &
       scm_input%input_k_u_nudge(ntimes), scm_input%input_k_v_nudge(ntimes))
     scm_input%input_k_T_nudge    = int_one
@@ -930,7 +930,7 @@ module scm_type_defs
     scm_input%input_k_qt_nudge   = int_one
     scm_input%input_k_u_nudge    = int_one
     scm_input%input_k_v_nudge    = int_one
-    
+
   end subroutine scm_input_create
 
   subroutine scm_reference_create(scm_reference, nlev)
@@ -950,14 +950,14 @@ module scm_type_defs
   subroutine physics_create(physics, n_columns, n_threads)
     class(physics_type) :: physics
     integer, intent(in) :: n_columns, n_threads
-    
+
     real(kind=kind_phys) :: kind_phys_zero
 
     integer :: i
     integer, dimension(8) :: zeroes_8
-    
+
     allocate(physics%Interstitial(n_threads))
-    
+
     zeroes_8(:) = int_zero
     kind_phys_zero = real_zero
 
@@ -995,7 +995,7 @@ module scm_type_defs
   subroutine physics_associate(physics, scm_state)
     class(physics_type) :: physics
     type(scm_state_type), target, intent(in) :: scm_state
-    
+
     integer :: i
 
     physics%Statein%phii => scm_state%geopotential_i
@@ -1011,7 +1011,7 @@ module scm_type_defs
     physics%Statein%vvl => scm_state%omega
     physics%Statein%tgrs => scm_state%state_T(:,:,1)
     physics%Statein%qgrs => scm_state%state_tracer(:,:,:,1)
-    
+
     if (.not. (scm_state%model_ics .or. scm_state%lsm_ics) .and. .not. scm_state%sfc_flux_spec) then
       do i =1, physics%Model%ncols
         if (scm_state%sfc_type(i) == 0) then
@@ -1023,13 +1023,13 @@ module scm_type_defs
         end if
       end do
     end if
-    
+
     if (scm_state%sfc_flux_spec) then
       do i =1, physics%Model%ncols
           physics%Sfcprop%tsfc => scm_state%T_surf
       end do
     end if
-    
+
     physics%Stateout%gu0 => scm_state%state_u(:,:,2)
     physics%Stateout%gv0 => scm_state%state_v(:,:,2)
     physics%Stateout%gt0 => scm_state%state_T(:,:,2)
@@ -1039,21 +1039,21 @@ module scm_type_defs
       physics%Sfcprop%spec_sh_flux => scm_state%sh_flux
       physics%Sfcprop%spec_lh_flux => scm_state%lh_flux
     endif
-    
+
   end subroutine physics_associate
-  
+
   subroutine physics_set(physics, scm_input, scm_state)
-    !used for initializing variables in the physics DDT (but not pointer association); 
+    !used for initializing variables in the physics DDT (but not pointer association);
     !this should be utilized for variables that cannot be modified or "forced" by the SCM;
     !most of this routine follows what is in FV3/io/FV3GFS_io.F90/sfc_prop_restart_read
     use scm_physical_constants, only: con_tice
     use data_qc, only: conditionally_set_var, is_missing_value, check_missing
     use missing_values, only: missing_value
-    
+
     class(physics_type) :: physics
     type(scm_input_type), intent(in) :: scm_input
     type(scm_state_type), intent(in) :: scm_state
-    
+
     integer :: i,j,n
     real(kind=dp) :: tem1, tem
     logical :: missing_var(100)
@@ -1094,7 +1094,7 @@ module scm_type_defs
         call conditionally_set_var(scm_input%input_lakedepth, physics%Sfcprop%lakedepth(i), "lakedepth", (physics%Model%lkm == 1), missing_var(19))
         call conditionally_set_var(scm_input%input_vegtype_frac(:), physics%Sfcprop%vegtype_frac(i,:), "vegtype_frac", .true., missing_var(20))
         call conditionally_set_var(scm_input%input_soiltype_frac(:), physics%Sfcprop%soiltype_frac(i,:), "soiltype_frac", .true., missing_var(21))
-        
+
         n = 21
         if ( i==1 .and. ANY( missing_var(1:n) ) ) then
           write(error_unit,'(a)') "INPUT CHECK: Some missing input data was found related to (potentially non-required) orography and gravity wave drag parameters. This may lead to crashes or other strange behavior."
@@ -1105,7 +1105,7 @@ module scm_type_defs
         end if
         missing_var = .false.
       end if
-      
+
       !
       ! Surface data (2D)
       !
@@ -1167,7 +1167,7 @@ module scm_type_defs
           physics%Sfcprop%zorlwav(i)  = physics%Sfcprop%zorlw(i)
         end if
         call conditionally_set_var(scm_input%input_scolor, physics%Sfcprop%scolor(i), "scolor", .false., missing_var(50))
-        
+
         if (missing_var(50)) then
           if (.not. missing_var(1)) then
             if ( nint (physics%Sfcprop%slmsk(i)) == 1 ) then  !including glacier
@@ -1176,13 +1176,13 @@ module scm_type_defs
               physics%Sfcprop%scolor(i)  = int_zero
             endif
           else
-            physics%Sfcprop%scolor(i)  = int_zero      
+            physics%Sfcprop%scolor(i)  = int_zero
           end if
         end if
-        
+
         !GJF: Is this still needed?
         if (missing_var(32)) physics%Sfcprop%sncovr(i) = real_zero
-                
+
         !write out warning if missing data for non-required variables
         n = 50
         if ( i==1 .and. ANY( missing_var(1:n) ) ) then
@@ -1216,7 +1216,7 @@ module scm_type_defs
             physics%Sfcprop%lakefrac(i) = real_one
           endif
         endif
-        
+
         if (physics%Model%frac_grid) then
           if (.not. is_missing_value(physics%Sfcprop%landfrac(i))) then
             physics%Sfcprop%slmsk(i) = ceiling(physics%Sfcprop%landfrac(i)-1.0e-6)
@@ -1367,7 +1367,7 @@ module scm_type_defs
         call conditionally_set_var(scm_input%input_slc(:), physics%Sfcprop%slc(i,:), "slc", .true., missing_var(3))
 
         n = 3
-        if ( i==1 .and. ANY( missing_var(1:n) ) ) then 
+        if ( i==1 .and. ANY( missing_var(1:n) ) ) then
            write(error_unit,'(a)') "INPUT CHECK: Some missing input data was found related to surface variables needed by the LSM. Due to this, a cold-start algorithm to initialize variables will be used."
            write(error_unit,'(a)') "Check scm_type_defs.F90/physics_set to see the names of variables that are missing, corresponding to the following indices:"
            do j=1, n
@@ -1375,7 +1375,7 @@ module scm_type_defs
            end do
         end if
      end if
-      
+
       !
       ! Compute surface fields that may/maynot present in model IC files.
       !
@@ -1388,7 +1388,7 @@ module scm_type_defs
             physics%Sfcprop%snodl(i)  = real_zero
           endif
         end if
-        
+
         if (is_missing_value(scm_input%input_weasdl) .or. scm_input%input_weasdl == real_zero) then
           if (physics%Sfcprop%landfrac(i) > real_zero) then
             tem = real_one / (physics%Sfcprop%fice(i)*(real_one - physics%Sfcprop%landfrac(i)) + physics%Sfcprop%landfrac(i))
@@ -1398,31 +1398,31 @@ module scm_type_defs
           endif
         end if
       end if
-      
+
       if (is_missing_value(scm_input%input_tsfcl) .or. scm_input%input_tsfcl == real_zero) then
         physics%Sfcprop%tsfcl(i) = physics%Sfcprop%tsfco(i) !--- compute tsfcl from existing variables
       end if
-      
+
       if (is_missing_value(scm_input%input_zorlw) .or. scm_input%input_zorlw == real_zero) then
         physics%Sfcprop%zorlw(i) = physics%Sfcprop%zorl(i) !--- compute zorlw from existing variables
       end if
-      
+
       if (is_missing_value(scm_input%input_zorll) .or. scm_input%input_zorll == real_zero) then
         physics%Sfcprop%zorll(i) = physics%Sfcprop%zorl(i) !--- compute zorll from existing variables
       end if
-      
+
       if (is_missing_value(scm_input%input_zorli) .or. scm_input%input_zorli == real_zero) then
         physics%Sfcprop%zorli(i) = physics%Sfcprop%zorl(i) !--- compute zorli from existing variables
       end if
-      
+
       if (is_missing_value(scm_input%input_emis_ice) .or. scm_input%input_emis_ice == real_zero) then
-        physics%Sfcprop%emis_ice(i) = 0.96 
+        physics%Sfcprop%emis_ice(i) = 0.96
       end if
-      
+
       if (((is_missing_value(scm_input%input_sncovr_ice) .or. scm_input%input_sncovr_ice == real_zero)) .and. physics%Model%lsm /= physics%Model%lsm_ruc) then
-        physics%Sfcprop%sncovr_ice(i) = real_zero 
+        physics%Sfcprop%sncovr_ice(i) = real_zero
       end if
-      
+
       if (is_missing_value(scm_input%input_snodi) .or. scm_input%input_snodi == real_zero) then
         if (physics%Sfcprop%fice(i) > real_zero) then
           tem = real_one / (physics%Sfcprop%fice(i)*(real_one-physics%Sfcprop%landfrac(i))+physics%Sfcprop%landfrac(i))
@@ -1431,7 +1431,7 @@ module scm_type_defs
           physics%Sfcprop%snodi(i)  = real_zero
         endif
       end if
-      
+
       if (is_missing_value(scm_input%input_weasdi) .or. scm_input%input_weasdi == real_zero) then
         if (physics%Sfcprop%fice(i) > real_zero) then
           tem = real_one / (physics%Sfcprop%fice(i)*(real_one-physics%Sfcprop%landfrac(i))+physics%Sfcprop%landfrac(i))
@@ -1439,8 +1439,8 @@ module scm_type_defs
         else
           physics%Sfcprop%weasdi(i)  = real_zero
         endif
-      end if  
-      
+      end if
+
       if (physics%Model%use_cice_alb) then
         if (is_missing_value(scm_input%input_albdirvis_ice) .or.  scm_input%input_albdirvis_ice == real_zero) then
           if (physics%Sfcprop%oceanfrac(i) > real_zero .and. &
@@ -1452,11 +1452,11 @@ module scm_type_defs
           endif
         endif
       endif
-      
+
       if (is_missing_value(scm_input%input_zorlwav) .or. scm_input%input_zorlwav == real_zero) then
         physics%Sfcprop%zorlwav(i) = physics%Sfcprop%zorlw(i) !--- compute zorlwav from existing variables
       end if
-      
+
       if (is_missing_value(scm_input%input_tsfc) .or. scm_input%input_tsfc == real_zero) then
         if(physics%Model%frac_grid) then
           physics%Sfcprop%tsfco(i) = max(con_tice, physics%Sfcprop%tsfco(i))
@@ -1482,7 +1482,7 @@ module scm_type_defs
       end if
 
     end do
-    
+
   end subroutine physics_set
 
 end module scm_type_defs
