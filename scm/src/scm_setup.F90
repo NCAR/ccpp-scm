@@ -330,7 +330,7 @@ subroutine GFS_suite_setup (Model, Statein, Stateout, Sfcprop,                  
                    Init_parm%cnx, Init_parm%cny,                   &
                    Init_parm%gnx, Init_parm%gny,                   &
                    Init_parm%ak, Init_parm%bk,                     &
-                   Init_parm%hydrostatic)
+                   hydrostatic=Init_parm%hydrostatic)
 
   !--- initialize DDTs
 

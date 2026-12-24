@@ -9,7 +9,7 @@
 	# url = https://github.com/NCAR/ccpp-physics
 	# branch = scm/dev
 	url = https://github.com/scrasmussen/ccpp-physics
-	branch = ufs-dev-pr415-replace-machine-module
+	branch = ufs-dev-pr397-mpas-dycore-coupling
 [submodule "CMakeModules"]
 	path = CMakeModules
 	url = https://github.com/noaa-emc/CMakeModules
